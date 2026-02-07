@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>halwa77 | Colour Prediction</title>
+
+<style>
+  body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#0b0f1a;
+    color:#fff;
+    text-align:center;
+  }
+  header{
+    background:#111827;
+    padding:15px;
+    font-size:24px;
+    font-weight:bold;
+    color:#facc15;
+  }
+  .coins{
+    margin:15px;
+    font-size:18px;
+  }
+  .card{
+    background:#111827;
+    width:90%;
+    max-width:360px;
+    margin:30px auto;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 0 10px rgba(0,0,0,.6);
+  }
+  button{
+    width:120px;
+    padding:12px;
+    margin:10px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    color:#fff;
+    cursor:pointer;
+  }
+  .green{background:#16a34a;}
+  .red{background:#dc2626;}
+  .result{
+    margin-top:15px;
+    font-size:18px;
+  }
+  footer{
+    margin-top:40px;
+    font-size:12px;
+    opacity:.6;
+  }
+</style>
+</head>
+
+<body>
+
+<header>🎮 halwa77</header>
+
+<div class="coins">
+  Coins: <span id="coins">1000</span>
+</div>
+
+<div class="card">
+  <h3>Colour Prediction</h3>
+  <p>Select a colour</p>
+
+  <button class="green" onclick="play('green')">GREEN</button>
+  <button class="red" onclick="play('red')">RED</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<footer>
+  Demo Game • Virtual Coins Only • No Real Money
+</footer>
+
+<script>
+  let coins = 1000;
+
+  function play(choice){
+    const colors = ["green","red"];
+    const system = colors[Math.floor(Math.random()*2)];
+    const result = document.getElementById("result");
+
+    if(choice === system){
+      coins += 100;
+      result.innerHTML = "✅ WIN! Colour was " + system.toUpperCase();
+    } else {
+      coins -= 100;
+      result.innerHTML = "❌ LOSE! Colour was " + system.toUpperCase();
+    }
+    document.getElementById("coins").innerText = coins;
+  }
+</script>
+
+</body>
+</html>
